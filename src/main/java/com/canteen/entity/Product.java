@@ -4,6 +4,9 @@ import java.math.BigDecimal;
 
 import jakarta.persistence.*;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PositiveOrZero;
 
 @Entity
 @Table(name = "products")
@@ -11,14 +14,25 @@ public class Product {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(name = "product_name",nullable = false, length = 100)
+    @NotBlank(message = "Product name is required")
+    @Column(name="product_name", nullable = false, length = 100)
     private String productName;
-    @Column(name = "purchase_price", nullable = false, precision = 10, scale = 2)
+
+    @NotNull(message = "Purchase price is required")
+    @PositiveOrZero(message = "Purchase price cannot be negative")
+    @Column(name="purchase_price", nullable = false, precision = 10, scale = 2)
     private BigDecimal purchasePrice;
+
+    @NotNull(message = "Selling price is required")
+    @PositiveOrZero(message = "Selling price cannot be negative" )
     @Column(name = "selling_price",nullable = false, precision = 10, scale = 2)
     private BigDecimal sellingPrice;
+
+    @NotNull(message = "Stock quantity is required")
+    @PositiveOrZero(message = "Stock quantity cannot be negative")
     @Column(name = "stock_quantity", nullable = false)
     private Integer stockQuantity;
+    @NotBlank(message = "Product category is required")
     @Column(name = "category",nullable = false, length = 50)
     private String category;
 
@@ -27,11 +41,8 @@ public class Product {
     }
     public Product(String productName, BigDecimal purchasePrice, BigDecimal sellingPrice, Integer stockQuantity, String category) {
         this.productName = productName;
-        validatePrice(purchasePrice);
         this.purchasePrice = purchasePrice;
-        validatePrice(sellingPrice);
         this.sellingPrice = sellingPrice;
-        validateStockQuantity(stockQuantity);
         this.stockQuantity = stockQuantity;
         this.category = category;
 
@@ -55,7 +66,6 @@ public class Product {
     }
 
     public void setPurchasePrice(BigDecimal purchasePrice) {
-        validatePrice(purchasePrice);
         this.purchasePrice = purchasePrice;
     }
 
@@ -64,7 +74,7 @@ public class Product {
     }
 
     public void setSellingPrice(BigDecimal sellingPrice) {
-        validatePrice(sellingPrice);
+
         this.sellingPrice = sellingPrice;
     }
 
@@ -74,7 +84,7 @@ public class Product {
     }
 
     public void setStockQuantity(Integer stockQuantity) {
-        validateStockQuantity(stockQuantity);
+
         this.stockQuantity = stockQuantity;
     }
 
