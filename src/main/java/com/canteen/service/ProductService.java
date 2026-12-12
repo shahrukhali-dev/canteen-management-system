@@ -1,5 +1,6 @@
 package com.canteen.service;
 
+import com.canteen.dto.ProductResponseDTO;
 import com.canteen.entity.Product;
 import com.canteen.exception.ProductNotFoundException;
 import com.canteen.repository.ProductRepository;
@@ -8,6 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import javax.management.RuntimeErrorException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -23,8 +25,20 @@ public class ProductService {
         return productRepository.save(product);
     }
 
-    public List<Product> getAllProducts() {
-        return productRepository.findAll();
+    public List<ProductResponseDTO> getAllProducts() {
+        List<Product> products = productRepository.findAll();
+        List<ProductResponseDTO> response = new ArrayList<>();
+
+        for (Product product : products) {
+            ProductResponseDTO dto = new ProductResponseDTO(
+                   product.getProductName(),
+                    product.getSellingPrice(),
+                    product.getCategory()
+            );
+
+            response.add(dto);
+}
+        return response;
     }
 
     public Product getProductById(Long id) {

@@ -1,5 +1,6 @@
 package com.canteen.controller;
 
+import com.canteen.dto.ProductResponseDTO;
 import com.canteen.entity.Product;
 import com.canteen.service.ProductService;
 
@@ -27,7 +28,7 @@ public class ProductController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Product>> getAllProducts() {
+    public ResponseEntity<List<ProductResponseDTO>> getAllProducts() {
         return ResponseEntity.status(HttpStatus.OK).body(productService.getAllProducts());
 
     }
