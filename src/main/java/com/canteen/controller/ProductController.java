@@ -1,5 +1,7 @@
 package com.canteen.controller;
 
+import com.canteen.dto.ProductAdminResponseDTO;
+import com.canteen.dto.ProductRequestDTO;
 import com.canteen.dto.ProductResponseDTO;
 import com.canteen.entity.Product;
 import com.canteen.service.ProductService;
@@ -21,10 +23,10 @@ public class ProductController {
     }
 
     @PostMapping
-    public ResponseEntity<Product> createProduct(@Valid @RequestBody Product product) {
-        Product savedProduct = productService.createProduct(product);
+    public ResponseEntity<ProductAdminResponseDTO> createProduct(@Valid @RequestBody ProductRequestDTO requestDTO) {
+        ProductAdminResponseDTO adminResponseDTO = productService.createProduct(requestDTO);
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(savedProduct);
+        return ResponseEntity.status(HttpStatus.CREATED).body(adminResponseDTO);
     }
 
     @GetMapping
