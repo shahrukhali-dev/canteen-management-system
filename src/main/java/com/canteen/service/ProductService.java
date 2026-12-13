@@ -1,9 +1,12 @@
 package com.canteen.service;
 
+import com.canteen.dto.ProductAdminResponseDTO;
+import com.canteen.dto.ProductRequestDTO;
 import com.canteen.dto.ProductResponseDTO;
 import com.canteen.entity.Product;
 import com.canteen.exception.ProductNotFoundException;
 import com.canteen.repository.ProductRepository;
+import org.aspectj.asm.IProgramElement;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -21,8 +24,25 @@ public class ProductService {
         this.productRepository=productRepository;
     }
 
-    public Product createProduct(Product product) {
-        return productRepository.save(product);
+    public ProductAdminResponseDTO createProduct(ProductRequestDTO requestDTO) {
+        Product product = new Product();
+        product.setProductName(requestDTO.getProductName());
+        product.setPurchasePrice(requestDTO.getPurchasePrice());
+        product.setSellingPrice(requestDTO.getSellingPrice());
+        product.setStockQuantity(requestDTO.getStockQuantity());
+        product.setCategory(requestDTO.getCategory());
+
+        Product savedProduct= productRepository.save(product);
+
+        ProductAdminResponseDTO adminResponseDTO = new ProductAdminResponseDTO(
+                savedProduct.getId(),
+                savedProduct.getProductName(),
+                savedProduct.getPurchasePrice(),
+                savedProduct.getSellingPrice(),
+                savedProduct.getStockQuantity(),
+                savedProduct.getCategory()
+        );
+        return adminResponseDTO;
     }
 
     public List<ProductResponseDTO> getAllProducts() {
