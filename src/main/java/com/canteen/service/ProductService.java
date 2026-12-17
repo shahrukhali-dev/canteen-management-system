@@ -57,14 +57,40 @@ public class ProductService {
             );
 
             response.add(dto);
-}
+        }
         return response;
+    }
+
+    public List<ProductAdminResponseDTO> getAllProductsForAdmin() {
+        List<Product> products=productRepository.findAll();
+        return products.stream()
+                .map(product -> new ProductAdminResponseDTO(
+                        product.getId(),
+                        product.getProductName(),
+                        product.getPurchasePrice(),
+                        product.getSellingPrice(),
+                        product.getStockQuantity(),
+                        product.getCategory()
+                ))
+                .toList();
     }
 
     public Product getProductById(Long id) {
         return productRepository.findById(id).
                 orElseThrow(()-> new ProductNotFoundException("Product not found with id " + id));
 
+    }
+
+    public ProductAdminResponseDTO getProductByIdForAdmin(Long id) {
+        Product product = getProductById(id);
+        return new ProductAdminResponseDTO(
+                product.getId(),
+                product.getProductName(),
+                product.getPurchasePrice(),
+                product.getSellingPrice(),
+                product.getStockQuantity(),
+                product.getCategory()
+        );
     }
 
     public Product updateProduct(Long id,Product product) {
