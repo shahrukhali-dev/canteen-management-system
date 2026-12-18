@@ -108,6 +108,25 @@ public class ProductService {
 
     }
 
+    public ProductAdminResponseDTO updateProductForAdmin(Long id, ProductRequestDTO requestDTO) {
+        Product product = new Product();
+        product.setProductName(requestDTO.getProductName());
+        product.setPurchasePrice(requestDTO.getPurchasePrice());
+        product.setSellingPrice(requestDTO.getSellingPrice());
+        product.setStockQuantity(requestDTO.getStockQuantity());
+        product.setCategory(requestDTO.getCategory());
+        Product updatedProduct = updateProduct(id, product);
+
+        return new ProductAdminResponseDTO(
+                updatedProduct.getId(),
+                updatedProduct.getProductName(),
+                updatedProduct.getPurchasePrice(),
+                updatedProduct.getSellingPrice(),
+                updatedProduct.getStockQuantity(),
+                updatedProduct.getCategory()
+        );
+    }
+
     public void deleteProduct(Long id) {
         Optional<Product> product= productRepository.findById(id);
         if (product.isEmpty()) {

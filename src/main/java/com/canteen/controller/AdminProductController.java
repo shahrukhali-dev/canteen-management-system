@@ -2,12 +2,11 @@ package com.canteen.controller;
 
 
 import com.canteen.dto.ProductAdminResponseDTO;
+import com.canteen.dto.ProductRequestDTO;
 import com.canteen.service.ProductService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -33,4 +32,10 @@ public class AdminProductController {
         return ResponseEntity.ok(product);
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<ProductAdminResponseDTO> updateProductForAdmin(@PathVariable Long id, @Valid @RequestBody ProductRequestDTO requestDTO) {
+        ProductAdminResponseDTO updatedProduct = productService.updateProductForAdmin(id, requestDTO);
+
+        return ResponseEntity.ok(updatedProduct);
+    }
 }
