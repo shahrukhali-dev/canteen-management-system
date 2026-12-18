@@ -5,6 +5,7 @@ import com.canteen.dto.ProductAdminResponseDTO;
 import com.canteen.dto.ProductRequestDTO;
 import com.canteen.service.ProductService;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,7 +20,13 @@ public class AdminProductController {
         this.productService = productService;
     }
 
+    @PostMapping
+    public ResponseEntity<ProductAdminResponseDTO> createProduct(@Valid @RequestBody ProductRequestDTO requestDTO) {
+        ProductAdminResponseDTO adminResponseDTO = productService.createProduct(requestDTO);
 
+        return ResponseEntity.status(HttpStatus.CREATED).body(adminResponseDTO);
+    }
+    
     @GetMapping
     public ResponseEntity<List<ProductAdminResponseDTO>> getAllProductsForAdmin() {
         List<ProductAdminResponseDTO> products = productService.getAllProductsForAdmin();
